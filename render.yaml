@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: larry-broker
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: LARRY_PROMPT_ID
+        value: pmpt_6a0f5e44f7a48196a818a751e8b1995809d8badd9d5478fe
+      - key: LARRY_MODEL
+        value: gpt-realtime-2
+      - key: LARRY_VOICE
+        value: marin
+      - key: ALLOWED_ORIGIN
+        value: https://larryai.pplx.app
